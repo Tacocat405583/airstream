@@ -22,11 +22,28 @@ class TokenManager:
             return self.token
         return self._refresh()
 
-    def refresh(self):
+    def _refresh(self):
         """Fetch a new access token from the Opensky authentication server"""
 
-        
+        r = requests.post(
+            TOKEN_URL,
+            data={
+                "grant_type":"client_credentials",
+                "client_id": CLIENT_ID,
+                "client_secret":  CLIENT_SECRET
+            }
+        )
 
+        r.raise_for_status()
+
+        data = r.json()
+        self.token = data['access_token']
+        expires_in = data.get("expires_in",1800)
+        self.expires_at = datetime.now() + timedelta(seconds=self.expires_in - TOKEN_REFRESH_MARGIN)
+
+        return self.token
+
+    
 
 
 
