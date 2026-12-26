@@ -18,8 +18,14 @@ A running record of what I've built, what I chose, and why. Newest entries at th
 ## Progress
 
 - [x] Repo tooling: packaging, CI, README (2026-10-22)
-- [ ] OpenSky: create an API client on the account page (client_id / client_secret)
-- [ ] OpenSky: get a token
+- [x] OpenSky: create an API client on the account page (client_id / client_secret) (2026-12-17)
+- [ ] OpenSky: get a token (in progress: `TokenManager` in `opensky_client.py`)
+  - [ ] Fix `self.expires_in` -> local `expires_in` in `_refresh` (ruff F841)
+  - [ ] Fix `load_env` -> `load_dotenv` in `main.py`
+  - [ ] Remove duplicate `TOKEN_URL = TOKEN_URL =`
+  - [ ] Add a `timeout` to `requests.post`
+  - [ ] Pass client_id / secret into `__init__` instead of module constants (dependency inversion)
+  - [ ] Create `.env` from `.env.example`; call the token manager from `main.py`
 - [ ] OpenSky: bounding-box query + save raw snapshots
 - [ ] OpenSky: study the response (null rates, update frequency, credit cost)
 - [ ] Parse state vectors into `FlightState` + tests against a saved snapshot
@@ -37,6 +43,27 @@ A running record of what I've built, what I chose, and why. Newest entries at th
 - How do I join fast-moving flight data to slower-updating hourly weather?
 
 ---
+
+## 2026-12-21 - Version 0.2.0
+**Context:** Renamed `TokenManager.refresh` to `_refresh` (an interface change).
+**Decision:** Bumped the version from 0.1.0 to 0.2.0 in `pyproject.toml` and `__init__.py`.
+**Why:** Under semver, a breaking change while still on 0.x bumps the minor number. 1.0.0 waits
+until the pipeline's interface is stable.
+
+## 2026-12-21 - Adapt OpenSky's documented TokenManager example
+**Context:** Writing token handling fully from scratch was slowing down getting the first fetch working.
+**Decision:** Start from the `TokenManager` example in the OpenSky REST docs and change it as needed.
+Still not using the official `opensky-api` package (it isn't on PyPI and is GPL-3.0).
+**Alternatives:** Write it entirely from scratch (the 2026-10-22 plan); install `opensky-api`.
+**Why:** Gets a working token quickly. Planned improvements to make it my own: monotonic time,
+request timeouts, credentials passed in, a shared session, 401 retry.
+
+## 2026-12-21 - Credentials via `.env` and `os.environ`
+**Context:** OpenSky gives a `credentials.json`; the code needs the client ID and secret.
+**Decision:** Copy the values into `.env`, load it with `python-dotenv`, read them with `os.environ`.
+**Alternatives:** Read `credentials.json` directly.
+**Why:** Environment variables are how CI and Docker pass secrets, so the code won't need to
+change later. Both `.env` and `credentials.json` are gitignored.
 
 ## 2026-10-24 - Write all the code myself
 **Context:** The initial scaffold had code stubs (client classes, models, quality checks, tests)
