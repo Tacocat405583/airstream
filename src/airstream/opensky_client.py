@@ -1,7 +1,12 @@
+import os
 from datetime import datetime,timedelta
 
 import requests
 from dotenv import load_dotenv
+
+load_dotenv()
+CLIENT_ID = os.environ["OPENSKY_CLIENT_ID"]
+CLIENT_SECRET = os.environ["OPENSKY_CLIENT_SECRET"]
 
 TOKEN_URL = "https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token"
 CLIENT_ID = "your_client_id"
@@ -53,4 +58,5 @@ response = requests.get(
     "https://opensky-network.org/api/states/all",
     headers=tokens.headers(),
 )
+
 print(response.json())
