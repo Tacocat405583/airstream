@@ -9,8 +9,7 @@ CLIENT_ID = os.environ["OPENSKY_CLIENT_ID"]
 CLIENT_SECRET = os.environ["OPENSKY_CLIENT_SECRET"]
 
 TOKEN_URL = "https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token"
-CLIENT_ID = "your_client_id"
-CLIENT_SECRET = "your_client_secret"
+
 
 # How many seconds before expiry to proactively refresh the token.
 TOKEN_REFRESH_MARGIN = 30
@@ -56,7 +55,19 @@ tokens = TokenManager()
 # Use it for any API call - the token is refreshed automatically.
 response = requests.get(
     "https://opensky-network.org/api/states/all",
+    params= {
+        "lamin":32.435613,
+        "lomin":-124.652424,
+        "lamax":42.032974,
+        "lomax":-114.082031,
+    },
     headers=tokens.headers(),
 )
 
-print(response.json())
+print(response.text)
+
+
+# Write output to file
+# with open('example-response',"w",encoding="utf-8") as f:
+#     f.write(response.text) 
+#     f.close()
