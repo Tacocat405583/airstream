@@ -35,6 +35,7 @@ class TokenManager:
                 "client_id": CLIENT_ID,
                 "client_secret": CLIENT_SECRET,
             },
+            timeout=60
         )
         r.raise_for_status()
 
@@ -65,11 +66,12 @@ def fetch_flights():
             "lomax":-114.082031,
         },
         headers=tokens.headers(),
+        timeout=60 #make sure not to hang request (60 seconds)
     )
 
+    response.raise_for_status()
+
     return response
-
-
 
 
 
@@ -77,7 +79,6 @@ def fetch_flights():
 if __name__ == "__main__":
 
     output = fetch_flights()
-
     print(output.text)
 
 
