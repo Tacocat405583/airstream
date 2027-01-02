@@ -49,10 +49,12 @@ class TokenManager:
         return {"Authorization": f"Bearer {self.get_token()}"}
 
 
-if __name__ == "__main__":
+
+def fetch_flights():
+
     # Create a single shared instance for your script.
     tokens = TokenManager()
-
+    
     # Use it for any API call - the token is refreshed automatically.
     response = requests.get(
         "https://opensky-network.org/api/states/all",
@@ -65,7 +67,18 @@ if __name__ == "__main__":
         headers=tokens.headers(),
     )
 
-    print(response.text)
+    return response
+
+
+
+
+
+
+if __name__ == "__main__":
+
+    output = fetch_flights()
+
+    print(output.text)
 
 
 # Write output to file
