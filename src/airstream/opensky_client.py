@@ -49,22 +49,23 @@ class TokenManager:
         return {"Authorization": f"Bearer {self.get_token()}"}
 
 
-# Create a single shared instance for your script.
-tokens = TokenManager()
+if __name__ == "__main__":
+    # Create a single shared instance for your script.
+    tokens = TokenManager()
 
-# Use it for any API call - the token is refreshed automatically.
-response = requests.get(
-    "https://opensky-network.org/api/states/all",
-    params= {
-        "lamin":32.435613,
-        "lomin":-124.652424,
-        "lamax":42.032974,
-        "lomax":-114.082031,
-    },
-    headers=tokens.headers(),
-)
+    # Use it for any API call - the token is refreshed automatically.
+    response = requests.get(
+        "https://opensky-network.org/api/states/all",
+        params= {
+            "lamin":32.435613,
+            "lomin":-124.652424,
+            "lamax":42.032974,
+            "lomax":-114.082031,
+        },
+        headers=tokens.headers(),
+    )
 
-print(response.text)
+    print(response.text)
 
 
 # Write output to file
